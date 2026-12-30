@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Calculate Sales Commissions from Pipedrive Without Spreadsheets</title>
+<meta name="description" content="Tiered rates, splits and clawbacks: how small sales teams calculate Pipedrive commissions accurately, and the spreadsheet mistakes to avoid.">
+<style>
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#16202b;line-height:1.7;background:#f4faf9}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+h1{font-size:36px;line-height:1.2}h2{font-size:24px;margin-top:36px}
+.meta{color:#55636f;font-size:14px}
+.callout{background:#fff;border:1px solid #d7e8e4;border-left:5px solid #0f766e;border-radius:10px;padding:18px 22px;margin:24px 0}
+li{margin-bottom:8px}
+a{color:#0f766e}
+code{background:#e6f2ef;padding:1px 6px;border-radius:5px}
+footer{color:#55636f;font-size:14px;border-top:1px solid #d7e8e4;margin-top:48px;padding-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="meta">CommishBoard Guides · Updated December 2026</p>
+<h1>How to calculate sales commissions from Pipedrive without spreadsheets</h1>
+
+<p>Most small sales teams calculate commissions the same way: export won deals from Pipedrive, paste them into a spreadsheet, and apply formulas that one person understands. It works — until a deal is split, refunded, or changed after the export, and nobody can explain the final number to the rep who earned it.</p>
+
+<p>This guide covers the moving parts of a typical commission plan, the spreadsheet mistakes that cause disputes, and how to set the calculation up so it runs itself.</p>
+
+<h2>The four rules most plans are built from</h2>
+<ul>
+<li><strong>Base rate:</strong> a percentage of each won deal, for example 8% of deal value.</li>
+<li><strong>Tiers:</strong> a higher rate after a threshold — for example 8% up to quota, 12% on everything above it. Decide whether the higher rate applies only to the amount above the threshold or to the whole period; this single choice changes payouts more than most people expect.</li>
+<li><strong>Splits:</strong> one deal shared between two or more reps, for example 70/30 between the closer and the person who sourced it. Split percentages should always add up to 100% — check this automatically, not by eye.</li>
+<li><strong>Clawbacks:</strong> if a deal is refunded or cancelled after commission was paid, the amount comes back as a deduction on a later statement, clearly labelled.</li>
+</ul>
+
+<div class="callout">
+<strong>A worked example.</strong> A rep closes $60,000 in a month. The plan pays 8% up to a $50,000 quota and 12% above it. Commission = 8% × $50,000 + 12% × $10,000 = $4,000 + $1,200 = <strong>$5,200</strong>. If one $5,000 deal was split 70/30 with a colleague, only $3,500 of it counts toward this rep — which can also move them across the tier threshold. Order of operations matters, and it is exactly where spreadsheets quietly go wrong.
+</div>
+
+<h2>The spreadsheet mistakes that cause disputes</h2>
+<ul>
+<li><strong>Stale exports.</strong> The CSV was exported on the 1st; a deal changed on the 3rd. The spreadsheet never knows.</li>
+<li><strong>Tier applied to the wrong base.</strong> The formula applies the top rate to the whole month instead of only the amount above quota — or the reverse.</li>
+<li><strong>Splits that don't add up.</strong> 70/40 splits happen more often than anyone admits, and the company pays 110%.</li>
+<li><strong>Rounding drift.</strong> Percentages on cents, rounded at different steps, produce totals nobody can reproduce.</li>
+<li><strong>No audit trail.</strong> When a rep asks "why is it this number?", the answer is a formula cell nobody wants to open in front of them.</li>
+</ul>
+
+<h2>A setup that runs itself</h2>
+<ol>
+<li><strong>Connect Pipedrive read-only.</strong> The calculation should read won deals directly, so changes flow in automatically and nothing in your CRM is ever modified.</li>
+<li><strong>Write the rules once.</strong> Base rate, tier threshold and rates, split defaults, clawback policy, bonus thresholds.</li>
+<li><strong>Review a statement per rep.</strong> Every deal listed with the rule that applied and the amount. If a rep can read it, disputes mostly disappear.</li>
+<li><strong>Approve and lock the period.</strong> After approval, numbers stop moving. Later corrections appear as labelled lines next period.</li>
+<li><strong>Export to payroll.</strong> One CSV with rep, period and amount — your payroll process stays exactly as it is.</li>
+</ol>
+
+<p>That is the workflow <a href="../commishboard/index.html">CommishBoard</a> is built around: connect Pipedrive, set the rules, and get a clear statement for every rep — self-serve, with flat team pricing and a 14-day free trial.</p>
+
+<footer>
+<p>This guide is general information about commission plan mechanics, not payroll or tax advice. CommishBoard is an independent product and is not affiliated with Pipedrive.</p>
+</footer>
+</div>
+</body>
+</html>
