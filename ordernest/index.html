@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrderNest — Restaurant Ordering for WooCommerce, Without Commission</title>
+<meta name="description" content="Move your restaurant menu to your own WordPress site. Pickup, delivery, QR table ordering and a kitchen board. Flat subscription, no commission on your orders.">
+<style>
+:root{--ink:#1c2430;--muted:#5b6572;--accent:#c2410c;--bg:#fffaf5;--card:#fff;--line:#eadfd2}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+header{padding:20px 0;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:22px}.logo span{color:var(--accent)}
+nav a{color:var(--ink);text-decoration:none;margin-left:18px;font-size:15px}
+.hero{padding:56px 0 40px;text-align:center}
+.hero h1{font-size:42px;line-height:1.15;margin:0 0 16px}
+.hero p{font-size:19px;color:var(--muted);max-width:680px;margin:0 auto 28px}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:14px 28px;border-radius:10px;text-decoration:none;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent);margin-left:10px}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+section{padding:44px 0}
+h2{font-size:30px;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card h3{margin-top:0}
+.price{font-size:34px;font-weight:800}.price small{font-size:15px;color:var(--muted);font-weight:400}
+.card ul{padding-left:20px;color:var(--muted)}
+.pop{border:2px solid var(--accent)}
+.tag{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px}
+table{width:100%;border-collapse:collapse;background:var(--card)}
+th,td{border:1px solid var(--line);padding:12px;text-align:left}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:12px}
+summary{font-weight:700;cursor:pointer}
+footer{padding:36px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+</style>
+<script>
+// === CHECKOUT LINK CONFIG ===
+// Replace each REPLACE_ME value with the real Freemius checkout URL for that plan.
+const CHECKOUT_LINKS = {
+  solo: "REPLACE_ME_FREEMIUS_SOLO",
+  growth: "REPLACE_ME_FREEMIUS_GROWTH",
+  multi: "REPLACE_ME_FREEMIUS_MULTI",
+  chain: "REPLACE_ME_FREEMIUS_CHAIN"
+};
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("[data-checkout]").forEach(a => {
+    const url = CHECKOUT_LINKS[a.dataset.checkout];
+    a.href = (url && !url.startsWith("REPLACE_ME")) ? url : "#pricing";
+  });
+});
+</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">Order<span>Nest</span></div>
+  <nav><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+</header>
+
+<div class="hero">
+  <h1>Your restaurant's online ordering, on your own website. No commission.</h1>
+  <p>OrderNest turns your WordPress site into a complete ordering system: menu import, pickup and delivery, QR table ordering, and a kitchen board your staff can run from any screen. You keep 100% of every order — we charge a flat subscription, never a cut.</p>
+  <a class="btn" data-checkout="solo" href="#pricing">Start with Solo — $19/mo</a>
+  <a class="btn ghost" href="../guides/gloriafood-migration-checklist.html">Moving from GloriaFood? Read the checklist</a>
+  <p class="note">Built for independent restaurants moving off GloriaFood before its 2027 shutdown. Works with WooCommerce and your existing payment gateway.</p>
+</div>
+
+<section id="features">
+  <h2>Everything you need to take orders</h2>
+  <div class="grid">
+    <div class="card"><h3>One-click menu import</h3><p>Upload the menu file you exported yourself and map the columns once. Categories, items, prices and options become WooCommerce products automatically. We never log into your old account or scrape your data — you bring the file, we do the typing.</p></div>
+    <div class="card"><h3>Pickup &amp; delivery</h3><p>Customers choose pickup or delivery at checkout, pick a time slot, and pay through your own gateway (Stripe, PayPal, or any WooCommerce gateway). Set opening hours, closing days and a minimum order amount.</p></div>
+    <div class="card"><h3>QR table ordering</h3><p>Print a QR code for each table. Guests scan, order and pay from their phone; the order arrives with the table number attached. No app for your guests to install.</p></div>
+    <div class="card"><h3>Kitchen board</h3><p>New orders, in preparation, done — three columns your team taps to move tickets along, with a sound alert for new orders. Runs in any browser, including the tablet you already have.</p></div>
+    <div class="card"><h3>Order notifications</h3><p>Your team gets an email the moment an order lands. Customers get a confirmation with their pickup or delivery time.</p></div>
+    <div class="card"><h3>Zero commission, forever</h3><p>A marketplace percentage on every order adds up fast. OrderNest is a flat subscription. The busier you get, the more you keep.</p></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <h2>Flat pricing, no surprises</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Solo</h3>
+      <div class="price">$19<small>/month</small></div>
+      <p class="note">or $149/year (save 35%)</p>
+      <ul><li>1 location</li><li>Menu import</li><li>Pickup &amp; delivery ordering</li><li>QR table ordering</li><li>Email notifications</li></ul>
+      <a class="btn" data-checkout="solo" href="#pricing">Choose Solo</a>
+    </div>
+    <div class="card pop">
+      <span class="tag">For growing restaurants</span>
+      <h3>Growth</h3>
+      <div class="price">$39<small>/month</small></div>
+      <p class="note">or $349/year (save 25%)</p>
+      <ul><li>Up to 3 locations</li><li>Everything in Solo</li><li>Kitchen board for every location</li><li>Sales reports</li></ul>
+      <a class="btn" data-checkout="growth" href="#pricing">Choose Growth</a>
+    </div>
+    <div class="card">
+      <h3>Multi</h3>
+      <div class="price">$79<small>/month</small></div>
+      <p class="note">or $699/year (save 26%)</p>
+      <ul><li>Up to 10 locations</li><li>Everything in Growth</li><li>Priority support</li></ul>
+      <a class="btn" data-checkout="multi" href="#pricing">Choose Multi</a>
+    </div>
+    <div class="card">
+      <h3>Chain</h3>
+      <div class="price">$149<small>/month</small></div>
+      <p class="note">or $1,499/year (save 16%)</p>
+      <ul><li>Up to 25 locations</li><li>Central menu publishing from head office</li><li>Per-location price overrides</li><li>Cross-location reports</li><li>Priority support</li></ul>
+      <a class="btn" data-checkout="chain" href="#pricing">Choose Chain</a>
+    </div>
+  </div>
+  <h3 style="margin-top:36px">Optional add-ons</h3>
+  <table>
+    <tr><th>Add-on</th><th>What it does</th><th>Price</th></tr>
+    <tr><td>Kitchen Board Pro</td><td>Multi-station routing and prep-time statistics</td><td>$9 / location / month</td></tr>
+    <tr><td>Operations Reports</td><td>Best sellers, peak hours, repeat-customer rate</td><td>$19 / month</td></tr>
+    <tr><td>Loyalty &amp; Points</td><td>Customer accounts, points, birthday coupons</td><td>$19 / month</td></tr>
+    <tr><td>Gift Cards</td><td>Sell and redeem gift cards on your site</td><td>$9 / month</td></tr>
+  </table>
+  <p class="note">Prices in USD. Taxes may apply at checkout depending on your country. Cancel anytime; your menu and order history stay in your own WordPress database.</p>
+</section>
+
+<section id="faq">
+  <h2>Frequently asked questions</h2>
+  <details><summary>I'm on GloriaFood. When do I need to move?</summary><p>Oracle has announced the end of GloriaFood. Its homepage and end-of-life FAQ give <strong>April 30, 2027</strong>, while another Oracle restaurant page says <strong>March 31, 2027</strong>. Because the dates differ, we recommend planning around the earlier date — be fully moved before the end of March 2027. Our <a href="../guides/gloriafood-migration-checklist.html">migration checklist</a> walks through the steps.</p></details>
+  <details><summary>How does the menu import work?</summary><p>You export your menu from your current system (or prepare a CSV), upload it in OrderNest, and confirm how the columns map to name, price, category and options. OrderNest creates the WooCommerce products for you. You stay in control of your data at every step.</p></details>
+  <details><summary>Do you take a commission on orders?</summary><p>No. OrderNest is a flat subscription. Payments go through your own WooCommerce payment gateway directly to you. Your gateway's normal processing fees still apply, but we never take a percentage.</p></details>
+  <details><summary>What do I need to run OrderNest?</summary><p>A WordPress site with WooCommerce installed. If you don't have one yet, most web hosts can set WordPress up in a few clicks, and our setup guide covers the rest.</p></details>
+  <details><summary>Can I cancel?</summary><p>Yes, anytime from your account page. Your website, menu and order history are yours and remain in your WordPress database after cancellation.</p></details>
+  <details><summary>Is OrderNest affiliated with GloriaFood or Oracle?</summary><p>No. OrderNest is an independent product. It is not affiliated with, endorsed by, or connected to Oracle or GloriaFood. GloriaFood is a trademark of its owner; we mention it only to describe who this tool helps.</p></details>
+</section>
+
+<footer>
+  <p>OrderNest — Restaurant Ordering for WooCommerce. WooCommerce is a trademark of Automattic Inc. OrderNest is not affiliated with Automattic, Oracle, or GloriaFood.</p>
+  <p><a href="../legal/privacy-policy.html">Privacy Policy</a> · <a href="../legal/terms.html">Terms of Service</a> · <a href="../legal/refund-policy.html">Refund Policy</a></p>
+</footer>
+</div>
+</body>
+</html>
