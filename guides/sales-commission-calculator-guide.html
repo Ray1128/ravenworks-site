@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Commission Calculator Guide: Tiers, Splits, Clawbacks Explained</title>
+<meta name="description" content="How sales commission calculations actually work: tiered rates, deal splits, clawbacks, payout on collection, and how to give every rep a statement they can verify.">
+<style>
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#16202b;line-height:1.7;background:#f4faf9}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+h1{font-size:36px;line-height:1.2}h2{font-size:24px;margin-top:36px}
+.meta{color:#55636f;font-size:14px}
+.callout{background:#fff;border:1px solid #d7e8e4;border-left:5px solid #0f766e;border-radius:10px;padding:18px 22px;margin:24px 0}
+li{margin-bottom:8px}
+a{color:#0f766e}
+code{background:#e6f2ef;padding:1px 6px;border-radius:5px}
+footer{color:#55636f;font-size:14px;border-top:1px solid #d7e8e4;margin-top:48px;padding-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="meta">CommishBoard Guides · Updated January 2027</p>
+<h1>How sales commission calculation actually works</h1>
+
+<p>Commission disputes rarely come from the rate. They come from the rules around the rate: which deals count, when they count, who shares them, and what happens when money comes back. This guide walks through the building blocks most small and mid-size sales teams use, so you can write a plan your reps can verify line by line.</p>
+
+<h2>The building blocks</h2>
+<ul>
+<li><strong>Base rate.</strong> A percentage of deal value. Decide whether it applies to the full amount, the amount excluding tax, or gross margin — and write it down.</li>
+<li><strong>Tiered rates.</strong> Higher rates after a rep passes a threshold, for example 8% up to quota and 12% beyond it. Decide whether the higher rate applies only to the amount above the threshold (the usual, fairer reading) or to everything once crossed.</li>
+<li><strong>Product rates.</strong> Different rates per product line, often higher for new business than renewals.</li>
+<li><strong>Splits.</strong> Two reps share a deal, for example 60/40. The split should be recorded on the deal before it closes, not negotiated after.</li>
+<li><strong>Bonuses.</strong> A fixed amount for hitting a target, separate from percentage commission.</li>
+<li><strong>Payout on collection.</strong> Commission is earned when the customer pays, not when the deal is signed. This protects cash flow but must be stated clearly, because reps experience it as a delay.</li>
+<li><strong>Clawbacks.</strong> If a customer refunds or churns inside a defined window, some or all of the commission is reversed. Define the window and whether the reversal is full or proportional.</li>
+</ul>
+
+<h2>A worked example</h2>
+<p>Say a rep closes a US$20,000 new-business deal at a 10% rate, split 60/40 with a colleague, and your plan pays on collection. The deal earns US$2,000 of commission in total: US$1,200 to the first rep and US$800 to the second — but only once the invoice is paid. If the customer later refunds half inside the clawback window, half of each share is reversed in the next period as a visible adjustment, not by silently editing history.</p>
+
+<div class="callout">
+<strong>The rule that prevents most arguments:</strong> every rep gets a statement showing each deal, the rule applied, and the amount — including deferred and clawed-back lines with reasons. If a rep can re-derive the total from the statement, payroll day stops being a negotiation.
+</div>
+
+<h2>Where spreadsheets break</h2>
+<ul>
+<li>Formulas copied across rows quietly point at the wrong cells after someone inserts a deal.</li>
+<li>Exports go stale: a deal edited in the CRM after export still pays on the old value.</li>
+<li>Splits and clawbacks live in someone's memory or inbox, not in the calculation.</li>
+<li>Locked periods get edited, so last month's numbers no longer match what was paid.</li>
+</ul>
+<p>None of this means spreadsheets are useless — for two reps and one flat rate they are fine. The break point is usually tiers plus splits plus clawbacks, or simply more reps than one person can re-check by hand.</p>
+
+<h2>Setting it up properly</h2>
+<ul>
+<li>Write the plan in plain language first: rates, tiers, splits, collection rule, clawback window.</li>
+<li>Keep deal data in one source of truth (your CRM) and calculate from it, instead of re-typing values.</li>
+<li>Approve each period, then lock it. Corrections after locking become adjustment lines in the next period.</li>
+<li>Export payroll-ready totals, and keep the per-rep statements as the audit trail.</li>
+</ul>
+
+<p><a href="../commishboard/index.html">CommishBoard</a> is built for exactly this: it reads your Pipedrive deals (or a CSV import), applies tiered rates, splits, clawbacks and payout-on-collection rules, and produces per-rep statements with reasons plus a payroll export — self-service, with a 14-day free trial. For the Pipedrive-specific workflow, see <a href="pipedrive-commission-without-spreadsheets.html">calculating Pipedrive commissions without spreadsheets</a>.</p>
+
+<footer>
+<p>This guide is general information about commission plan mechanics, not legal, tax or employment advice; commission rules interact with local employment law, so have your plan reviewed before adopting it. CommishBoard is an independent product and is not affiliated with Pipedrive.</p>
+</footer>
+</div>
+</body>
+</html>
