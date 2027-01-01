@@ -4,17 +4,20 @@
 <title>Data Deletion — OrderNest &amp; CommishBoard</title>
 <style>body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1c2430;line-height:1.7}
 .wrap{max-width:760px;margin:0 auto;padding:40px 20px 60px}h1{font-size:32px}h2{font-size:21px;margin-top:30px}
-.meta{color:#5b6572;font-size:14px}a{color:#c2410c}</style></head>
-<body><div class="wrap">
+.meta{color:#5b6572;font-size:14px}a{color:#c2410c}
+.skip{position:absolute;left:-9999px;top:0;background:#c2410c;color:#fff;padding:10px 16px;z-index:10}.skip:focus{left:0}
+a:focus-visible{outline:3px solid #c2410c;outline-offset:2px}
+@media (max-width:640px){h1{font-size:26px}.wrap{padding:28px 20px 44px}}</style></head>
+<body><a class="skip" href="#main">Skip to main content</a><div class="wrap"><main id="main">
 <p class="meta"><a href="../index.html">← Home</a></p>
 <h1>Data Deletion</h1>
-<p class="meta">Last updated: December 31, 2026 · Applies to OrderNest and CommishBoard, operated by Raven ("we", "us"). Contact: support@getravenworks.app</p>
+<p class="meta">Last updated: January 1, 2027 · Applies to OrderNest and CommishBoard, operated by Raven ("we", "us"). Contact: support@getravenworks.app</p>
 
 <h2>OrderNest</h2>
-<p>Your menu, orders and customer data are stored in your own WordPress database, under your control. Deactivating and deleting the plugin removes its settings; to remove all plugin data, use the "remove all data on uninstall" option in the plugin settings before deleting, or delete the related tables from your database. License records held by Freemius can be deleted on request, subject to tax-record retention.</p>
+<p>Your menu, orders and customer data are stored in your own WordPress database, under your control. Deleting the plugin removes its settings and import preview data. Imported WooCommerce products, past orders and their OrderNest fields are your restaurant's data and are kept — delete them in WooCommerce/WordPress if you want them gone. There is no "remove all data" switch in the plugin today. Licence records held by Freemius can be deleted on request to support@getravenworks.app, subject to tax-record retention.</p>
 <h2>CommishBoard</h2>
-<ul><li><strong>Disconnect Pipedrive</strong> in your CommishBoard settings: this immediately revokes our access token and stops all data reading.</li><li><strong>Delete your workspace</strong> in settings, or email support@getravenworks.app from your account email asking for deletion.</li><li>We delete calculation data (deals, statements, rules) within 30 days of the request. Billing records are retained only as required by tax and accounting law, then deleted.</li></ul>
+<ul><li><strong>Export first if you want a copy:</strong> payroll CSVs are downloadable in the app for any statement. For a full export of your workspace data (reps, imported deals, rules, statements, adjustments), email support@getravenworks.app from your account email.</li><li><strong>Delete your workspace:</strong> email support@getravenworks.app from your account email asking for deletion. There is no self-serve delete button in Settings today; deletion is handled by us on request. If you saved a Pipedrive API token or connection, it is deleted with the workspace (you can also clear a saved token in Settings).</li><li>We delete calculation data (deals, statements, rules, adjustments, tokens) within 30 days of a confirmed request and confirm by email. Billing records are retained only as required by tax and accounting law, then deleted.</li></ul>
 <h2>Account and email data</h2>
 <p>Email support@getravenworks.app to request deletion of your account data across both products. We will confirm completion by email within 30 days.</p>
 
-</div></body></html>
+</main></div></body></html>
