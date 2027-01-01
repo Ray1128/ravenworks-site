@@ -6,7 +6,7 @@
 <title>CommishBoard — Sales Commission Calculator for Pipedrive Teams</title>
 <link rel="preconnect" href="https://buy.polar.sh">
 <link rel="preconnect" href="https://polar.sh">
-<meta name="description" content="Import your Pipedrive deals as CSV, set your commission rules once, and get a clear statement for every rep. Tiers, splits and clawbacks handled. 14-day free trial in the app, no credit card required. Automatic Pipedrive sync is in development.">
+<meta name="description" content="Connect your Pipedrive account for automatic read-only sync (or import CSV), set your commission rules once, and get a clear statement and PDF for every rep, a Rep Portal and an audit log. Tiers, splits and clawbacks handled. 14-day free trial in the app, no credit card required.">
 <style>
 :root{--ink:#16202b;--muted:#55636f;--accent:#0f766e;--bg:#f4faf9;--card:#fff;--line:#d7e8e4}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
@@ -83,20 +83,22 @@ document.addEventListener("DOMContentLoaded", () => {
 <main id="main">
 <div class="hero">
   <h1>Sales commissions from your Pipedrive deals, calculated clearly.</h1>
-  <p>Export your won deals from Pipedrive as CSV (any CSV with the right columns works), set your rules once — tiers, splits, clawbacks — and CommishBoard turns them into a statement every rep can understand, deal by deal. Self-serve in minutes. No demo call, no setup fee, no spreadsheet archaeology at month end.</p>
+  <p>Connect your Pipedrive account for automatic read-only sync of your won deals (CSV import also works), set your rules once — tiers, splits, clawbacks — and CommishBoard turns them into a statement every rep can understand, deal by deal. Self-serve in minutes. No demo call, no setup fee, no spreadsheet archaeology at month end.</p>
   <a class="btn" href="https://commishboard.onrender.com/register">Start free — no credit card</a>
   <a class="btn ghost" href="https://commishboard.onrender.com/demo">See the live demo</a>
-  <p class="note"><strong>How the trial works:</strong> register in the app with just email, password and company name — 14-day free trial, <strong>no credit card required</strong>, and no Pipedrive API token needed. You only enter a card later if you choose a paid plan, at Polar checkout. <strong>Honest status:</strong> today, deals come in by CSV import. Automatic Pipedrive sync is in development and is not available yet — importing a fresh CSV each period is the current workflow. CSV import never touches your CRM.</p>
+  <p class="note"><strong>How the trial works:</strong> register in the app with just email, password and company name — 14-day free trial, <strong>no credit card required</strong>. You only enter a card later if you choose a paid plan, at Polar checkout. To sync deals automatically, connect your Pipedrive account in the app (read-only — we never write anything back to your CRM); if you prefer not to connect it, CSV import works instead and never touches your CRM.</p>
 </div>
 
 <section id="features">
   <h2>Built for teams that outgrew the spreadsheet</h2>
   <div class="grid">
-    <div class="card"><h3>CSV import today, sync in development</h3><p>Upload a Pipedrive deals export — its headers are recognised automatically — or any CSV with title, owner, value and close date. Bad rows are reported with row numbers; good rows still import. Automatic read-only Pipedrive sync is in development; until it ships, re-import a fresh export each period. We never write anything back to your CRM.</p></div>
-    <div class="card"><h3>Rules that match your plan</h3><p>Base rate, marginal tiered rates, deal splits between reps, clawbacks on refunded deals, a bonus when a rep's credited volume reaches a threshold, and partial collection (the uncollected part is deferred). On Business and Scale, per-product rates and separate new vs. renewal rates. Set them once; recalculate any period from your imported deals.</p></div>
+    <div class="card"><h3>Automatic Pipedrive sync, or CSV import</h3><p>Connect your Pipedrive account and your deals sync automatically, read-only — we never write anything back to your CRM. Prefer files? Upload a Pipedrive deals export — its headers are recognised automatically — or any CSV with title, owner, value and close date. Bad rows are reported with row numbers; good rows still import.</p></div>
+    <div class="card"><h3>Rules that match your plan</h3><p>Base rate, marginal tiered rates, deal splits between reps, clawbacks on refunded deals, a bonus when a rep's credited volume reaches a threshold, and partial collection (the uncollected part is deferred). On Business and Scale, per-product rates and separate new vs. renewal rates. Set them once; recalculate any period from your synced or imported deals.</p></div>
     <div class="card"><h3>Statements reps actually trust</h3><p>Every rep sees each deal, the rule that applied, and the amount — no black box. Fewer "why is my commission this number?" conversations. Amounts are shown in your team's currency setting; import deals in that one currency (convert mixed-currency deals before importing — multi-currency calculation is not available yet).</p></div>
-    <div class="card"><h3>Approve, lock, export</h3><p>Review the period, approve it, and the numbers lock. Download a payroll-ready CSV, and print the statement page to PDF from your browser. There is no separate per-rep PDF generator yet. We calculate; your payroll pays.</p></div>
+    <div class="card"><h3>Approve, lock, export</h3><p>Review the period, approve it, and the numbers lock. Download a payroll-ready CSV and a PDF statement for each rep. We calculate; your payroll pays.</p></div>
     <div class="card"><h3>Corrections without chaos</h3><p>Approved history is never silently edited. Corrections are added to the locked statement as adjustment lines with a reason. A deal refunded after payout, imported with refunded status in a later period, appears there as a clearly labelled clawback line.</p></div>
+    <div class="card"><h3>Rep Portal</h3><p>Invite your reps and each one sees their own statement and live commission progress — no more forwarding spreadsheets or screenshots at month end.</p></div>
+    <div class="card"><h3>Audit log</h3><p>Every change to rules, statements and adjustments is recorded in an audit log — who changed what, and when — so a disputed number can always be traced.</p></div>
     <div class="card"><h3>Flat pricing per team</h3><p>One price for the whole team size band — not per rep, not per deal. The price you see is the price on the invoice.</p></div>
   </div>
 </section>
@@ -111,12 +113,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <section id="pricing">
   <h2>Simple team pricing</h2>
-  <p class="note">Every plan starts the same way: register in the app for a 14-day free trial with no credit card. A card is only asked for at Polar checkout when you choose to pay. Core features — tiers, splits, clawbacks, bonus threshold, partial collection, approval &amp; locking and payroll CSV export — are included on every plan; plans differ in team size, advanced rules (Business/Scale) and support.</p>
+  <p class="note">Every plan starts the same way: register in the app for a 14-day free trial with no credit card. A card is only asked for at Polar checkout when you choose to pay. Core features — automatic Pipedrive sync when you connect your Pipedrive account (CSV import also works), tiers, splits, clawbacks, bonus threshold, partial collection, per-rep statements and PDFs, the Rep Portal, audit log, approval &amp; locking and payroll CSV export — are included on every plan; plans differ in team size, advanced rules (Business/Scale) and support.</p>
   <div class="grid">
     <div class="card">
       <h3>Starter</h3>
       <div class="price">$29<small>/month</small></div>
-      <ul><li>Up to 5 reps</li><li>Tiered rates, splits, clawbacks, bonus threshold</li><li>Per-rep statements</li><li>Approval &amp; period locking</li><li>Payroll CSV export</li></ul>
+      <ul><li>Up to 5 reps</li><li>Automatic Pipedrive sync (connect your Pipedrive account) or CSV import</li><li>Tiered rates, splits, clawbacks, bonus threshold</li><li>Per-rep statements and PDFs</li><li>Rep Portal and audit log</li><li>Approval &amp; period locking</li><li>Payroll CSV export</li></ul>
       <a class="btn" href="https://commishboard.onrender.com/register">Start free trial — no card</a>
       <p class="note">Ready to pay? <a data-checkout="starter" href="#pricing">Subscribe via Polar</a> (card required at checkout).</p>
     </div>
@@ -140,17 +142,16 @@ document.addEventListener("DOMContentLoaded", () => {
       <h3>Scale</h3>
       <div class="price">$249<small>/month</small></div>
       <ul><li>Up to 100 reps</li><li>Everything in Business</li><li>Priority email support (answered ahead of the standard queue; no guaranteed response time)</li></ul>
-      <p class="note">Multiple companies, multi-currency calculation, audit log and API export are on our roadmap — not included today. Today each workspace uses one team currency setting.</p>
+      <p class="note">Multiple companies, multi-currency calculation and API export are on our roadmap — not included today. Today each workspace uses one team currency setting.</p>
       <a class="btn" href="https://commishboard.onrender.com/register">Start free trial — no card</a>
       <p class="note">Ready to pay? <a data-checkout="scale" href="#pricing">Subscribe via Polar</a> (card required at checkout).</p>
     </div>
   </div>
-  <h3 style="margin-top:36px">Roadmap add-ons — coming soon, not for sale yet</h3>
+  <h3 style="margin-top:36px">Roadmap add-on — coming soon, not for sale yet</h3>
   <div class="table-wrap">
   <table>
-    <caption>Planned add-ons. Neither of these can be bought or used today.</caption>
+    <caption>Planned add-on. This cannot be bought or used today.</caption>
     <tr><th scope="col">Add-on</th><th scope="col">Planned</th><th scope="col">Status</th></tr>
-    <tr><td>Rep Earnings Portal</td><td>Every rep sees their live commission progress</td><td>Coming soon</td></tr>
     <tr><td>Payroll Format Pack</td><td>Ready-made CSV formats for common payroll providers</td><td>Coming soon</td></tr>
   </table>
   </div>
@@ -159,9 +160,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <section id="faq">
   <h2>Frequently asked questions</h2>
-  <details><summary>Does CommishBoard connect to Pipedrive automatically?</summary><p>Not yet. Today you export deals from Pipedrive as CSV and upload the file — Pipedrive's own headers are recognised, and no API token is needed. Automatic read-only sync is in development. CSV import does not change anything in your CRM, and we never write back to Pipedrive.</p></details>
+  <details><summary>Does CommishBoard connect to Pipedrive automatically?</summary><p>Yes — connect your Pipedrive account in the app and your deals sync automatically, read-only. We never write anything back to Pipedrive. If you prefer not to connect your account, you can export deals from Pipedrive as CSV and upload the file instead — Pipedrive's own headers are recognised, and CSV import does not change anything in your CRM.</p></details>
   <details><summary>Do I need a credit card for the trial?</summary><p>No. Register in the app with email, password and company name and your 14-day free trial starts with no card on file. A card is only required when you choose a paid plan at Polar checkout. If you go straight to Polar checkout instead, a payment method is required there — the no-card path is registering in the app first.</p></details>
-  <details><summary>How long does setup take?</summary><p>Register, add your reps, enter your rate and tiers, upload a deals CSV, and your first statement is ready. Most small teams finish in one sitting — there is no onboarding call or setup fee. You can also look at the <a href="https://commishboard.onrender.com/demo">live demo</a> first, without an account.</p></details>
+  <details><summary>How long does setup take?</summary><p>Register, add your reps, enter your rate and tiers, connect your Pipedrive account for automatic sync (or upload a deals CSV), and your first statement is ready. Most small teams finish in one sitting — there is no onboarding call or setup fee. You can also look at the <a href="https://commishboard.onrender.com/demo">live demo</a> first, without an account.</p></details>
   <details><summary>What happens when a deal is refunded?</summary><p>Import it with refunded status and its commission is reversed as a clearly labelled clawback line. Clawbacks are always on for refunded deals — there is no separate switch to enable. Corrections to an already-approved period are added as adjustment lines with a reason; locked history is never silently edited.</p></details>
   <details><summary>Which currencies are supported?</summary><p>Each workspace has one team currency setting, and statements and exports use that currency. Import deals in that currency; if your deals span several currencies, convert them before importing — multi-currency calculation is on our roadmap, not available today.</p></details>
   <details><summary>Do you pay our reps?</summary><p>No — we calculate and document. You export the approved payroll CSV to your payroll provider or pay through your normal process. Your money never passes through us.</p></details>
