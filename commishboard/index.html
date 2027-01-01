@@ -4,17 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CommishBoard — Sales Commission Calculator for Pipedrive Teams</title>
-<meta name="description" content="Connect Pipedrive, set your commission rules once, and get a clear statement for every rep. Tiers, splits and clawbacks handled. Self-serve, no demo, no setup fee.">
+<link rel="preconnect" href="https://buy.polar.sh">
+<link rel="preconnect" href="https://polar.sh">
+<meta name="description" content="Import your Pipedrive deals as CSV, set your commission rules once, and get a clear statement for every rep. Tiers, splits and clawbacks handled. 14-day free trial in the app, no credit card required. Automatic Pipedrive sync is in development.">
 <style>
 :root{--ink:#16202b;--muted:#55636f;--accent:#0f766e;--bg:#f4faf9;--card:#fff;--line:#d7e8e4}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
 .wrap{max-width:1020px;margin:0 auto;padding:0 20px}
-header{padding:20px 0;display:flex;justify-content:space-between;align-items:center}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;padding:10px 16px;z-index:10}
+.skip:focus{left:0}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{padding:20px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 .logo{font-weight:800;font-size:22px}.logo span{color:var(--accent)}
 nav a{color:var(--ink);text-decoration:none;margin-left:18px;font-size:15px}
 .hero{padding:56px 0 40px;text-align:center}
 .hero h1{font-size:42px;line-height:1.15;margin:0 0 16px}
-.hero p{font-size:19px;color:var(--muted);max-width:700px;margin:0 auto 28px}
+.hero p{font-size:19px;color:var(--muted);max-width:720px;margin:0 auto 28px}
 .btn{display:inline-block;background:var(--accent);color:#fff;padding:14px 28px;border-radius:10px;text-decoration:none;font-weight:700}
 .btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent);margin-left:10px}
 .note{font-size:14px;color:var(--muted);margin-top:14px}
@@ -27,15 +32,32 @@ h2{font-size:30px;margin:0 0 20px}
 .card ul{padding-left:20px;color:var(--muted)}
 .pop{border:2px solid var(--accent)}
 .tag{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px}
-table{width:100%;border-collapse:collapse;background:var(--card)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);min-width:520px}
+caption{text-align:left;font-weight:700;padding:0 0 10px}
 th,td{border:1px solid var(--line);padding:12px;text-align:left}
 details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:12px}
 summary{font-weight:700;cursor:pointer}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figcaption{color:var(--muted);font-size:14px;margin-top:10px}
 footer{padding:36px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:640px){
+  .hero{padding:36px 0 28px}
+  .hero h1{font-size:30px}
+  .hero p{font-size:17px}
+  h2{font-size:25px}
+  .btn{display:block;text-align:center}
+  .btn.ghost{margin-left:0;margin-top:10px}
+  nav a{margin-left:0;margin-right:16px}
+  section{padding:32px 0}
+}
 </style>
 <script>
 // === CHECKOUT LINK CONFIG ===
 // Polar checkout links (organization: Raven, slug: ravenworks). Connected 2026-12-31.
+// These are the paid-subscription checkouts. The no-card trial starts in the
+// app itself (register link), not here.
 const CHECKOUT_LINKS = {
   starter: "https://buy.polar.sh/polar_cl_aNBTcqMn42K5HtGorIGUno9JAwq3ARlV2ysuI039TAh",
   team: "https://buy.polar.sh/polar_cl_NSkh6GjMZkgZ1ZOXMqq2BCxqytn5jfkRvFAOw4RBn93",
@@ -51,83 +73,107 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 <div class="wrap">
 <header>
   <div class="logo">Commish<span>Board</span></div>
-  <nav><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+  <nav aria-label="Page"><a href="#features">Features</a><a href="#demo">Demo</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
 </header>
 
+<main id="main">
 <div class="hero">
-  <h1>Sales commissions from Pipedrive, calculated clearly.</h1>
-  <p>Connect your Pipedrive account, set your rules once — tiers, splits, clawbacks — and CommishBoard turns won deals into a statement every rep can understand, deal by deal. Self-serve in minutes. No demo call, no setup fee, no spreadsheet archaeology at month end.</p>
-  <a class="btn" data-checkout="starter" href="#pricing">Start 14-day free trial</a>
-  <a class="btn ghost" href="../guides/pipedrive-commission-without-spreadsheets.html">Read the guide</a>
-  <p class="note">No credit card required for the trial. Read-only Pipedrive access — we never change your CRM data.</p>
+  <h1>Sales commissions from your Pipedrive deals, calculated clearly.</h1>
+  <p>Export your won deals from Pipedrive as CSV (any CSV with the right columns works), set your rules once — tiers, splits, clawbacks — and CommishBoard turns them into a statement every rep can understand, deal by deal. Self-serve in minutes. No demo call, no setup fee, no spreadsheet archaeology at month end.</p>
+  <a class="btn" href="https://commishboard.onrender.com/register">Start free — no credit card</a>
+  <a class="btn ghost" href="https://commishboard.onrender.com/demo">See the live demo</a>
+  <p class="note"><strong>How the trial works:</strong> register in the app with just email, password and company name — 14-day free trial, <strong>no credit card required</strong>, and no Pipedrive API token needed. You only enter a card later if you choose a paid plan, at Polar checkout. <strong>Honest status:</strong> today, deals come in by CSV import. Automatic Pipedrive sync is in development and is not available yet — importing a fresh CSV each period is the current workflow. CSV import never touches your CRM.</p>
 </div>
 
 <section id="features">
   <h2>Built for teams that outgrew the spreadsheet</h2>
   <div class="grid">
-    <div class="card"><h3>Connects to Pipedrive, read-only</h3><p>Secure OAuth connection that reads deals and users — nothing else. Your pipeline stays exactly as it is; CommishBoard never writes back to your CRM.</p></div>
-    <div class="card"><h3>Rules that match your plan</h3><p>Tiered rates before and after quota, deal splits between reps, clawbacks when a deal is refunded or cancelled, and bonus thresholds. Set them once; every period recalculates itself.</p></div>
-    <div class="card"><h3>Statements reps actually trust</h3><p>Every rep sees each deal, the rule that applied, and the amount — no black box. Fewer "why is my commission this number?" conversations.</p></div>
-    <div class="card"><h3>Approve, lock, export</h3><p>Review the period, approve it, and the numbers lock. Export a payroll-ready CSV and a PDF statement per rep. We calculate; your payroll pays.</p></div>
-    <div class="card"><h3>Corrections without chaos</h3><p>A deal changes after close? The difference shows up as a clear correction line on the next statement instead of a silent edit.</p></div>
+    <div class="card"><h3>CSV import today, sync in development</h3><p>Upload a Pipedrive deals export — its headers are recognised automatically — or any CSV with title, owner, value and close date. Bad rows are reported with row numbers; good rows still import. Automatic read-only Pipedrive sync is in development; until it ships, re-import a fresh export each period. We never write anything back to your CRM.</p></div>
+    <div class="card"><h3>Rules that match your plan</h3><p>Base rate, marginal tiered rates, deal splits between reps, clawbacks on refunded deals, a bonus when a rep's credited volume reaches a threshold, and partial collection (the uncollected part is deferred). On Business and Scale, per-product rates and separate new vs. renewal rates. Set them once; recalculate any period from your imported deals.</p></div>
+    <div class="card"><h3>Statements reps actually trust</h3><p>Every rep sees each deal, the rule that applied, and the amount — no black box. Fewer "why is my commission this number?" conversations. Amounts are shown in your team's currency setting; import deals in that one currency (convert mixed-currency deals before importing — multi-currency calculation is not available yet).</p></div>
+    <div class="card"><h3>Approve, lock, export</h3><p>Review the period, approve it, and the numbers lock. Download a payroll-ready CSV, and print the statement page to PDF from your browser. There is no separate per-rep PDF generator yet. We calculate; your payroll pays.</p></div>
+    <div class="card"><h3>Corrections without chaos</h3><p>Approved history is never silently edited. Corrections are added to the locked statement as adjustment lines with a reason. A deal refunded after payout, imported with refunded status in a later period, appears there as a clearly labelled clawback line.</p></div>
     <div class="card"><h3>Flat pricing per team</h3><p>One price for the whole team size band — not per rep, not per deal. The price you see is the price on the invoice.</p></div>
   </div>
 </section>
 
+<section id="demo">
+  <h2>See it before you sign up</h2>
+  <figure>
+    <img src="../commishboard-screenshot.png" width="1280" height="800" loading="lazy" alt="Sample CommishBoard statement summary with two reps, payable and deferred amounts, and a team total">
+    <figcaption>Sample statement summary (demo data, not a real customer). Try the read-only <a href="https://commishboard.onrender.com/demo">live demo</a> — no account needed — then <a href="https://commishboard.onrender.com/register">register free, no credit card</a>, to run your own numbers.</figcaption>
+  </figure>
+</section>
+
 <section id="pricing">
   <h2>Simple team pricing</h2>
+  <p class="note">Every plan starts the same way: register in the app for a 14-day free trial with no credit card. A card is only asked for at Polar checkout when you choose to pay. Core features — tiers, splits, clawbacks, bonus threshold, partial collection, approval &amp; locking and payroll CSV export — are included on every plan; plans differ in team size, advanced rules (Business/Scale) and support.</p>
   <div class="grid">
     <div class="card">
       <h3>Starter</h3>
       <div class="price">$29<small>/month</small></div>
-      <ul><li>Up to 5 reps</li><li>Tiered rates, splits, clawbacks</li><li>Per-rep statements</li><li>Payroll CSV export</li></ul>
-      <a class="btn" data-checkout="starter" href="#pricing">Start free trial</a>
+      <ul><li>Up to 5 reps</li><li>Tiered rates, splits, clawbacks, bonus threshold</li><li>Per-rep statements</li><li>Approval &amp; period locking</li><li>Payroll CSV export</li></ul>
+      <a class="btn" href="https://commishboard.onrender.com/register">Start free trial — no card</a>
+      <p class="note">Ready to pay? <a data-checkout="starter" href="#pricing">Subscribe via Polar</a> (card required at checkout).</p>
     </div>
     <div class="card pop">
       <span class="tag">For growing teams</span>
       <h3>Team</h3>
       <div class="price">$59<small>/month</small></div>
-      <ul><li>Up to 15 reps</li><li>Everything in Starter</li><li>Bonus thresholds</li><li>Approval &amp; period locking</li></ul>
-      <a class="btn" data-checkout="team" href="#pricing">Start free trial</a>
+      <ul><li>Up to 15 reps</li><li>Everything in Starter — same features, bigger team</li></ul>
+      <a class="btn" href="https://commishboard.onrender.com/register">Start free trial — no card</a>
+      <p class="note">Ready to pay? <a data-checkout="team" href="#pricing">Subscribe via Polar</a> (card required at checkout).</p>
     </div>
     <div class="card">
       <h3>Business</h3>
       <div class="price">$119<small>/month</small></div>
-      <ul><li>Up to 40 reps</li><li>Everything in Team</li><li>Advanced rules: per-product rates, payout-on-collection, new vs. renewal rates</li><li>Team bonus pools &amp; manager overrides</li></ul>
-      <a class="btn" data-checkout="business" href="#pricing">Start free trial</a>
+      <ul><li>Up to 40 reps</li><li>Everything in Team</li><li>Advanced rules: per-product rates, separate new vs. renewal rates</li></ul>
+      <p class="note">Team bonus pools and manager overrides are on our roadmap — not included today.</p>
+      <a class="btn" href="https://commishboard.onrender.com/register">Start free trial — no card</a>
+      <p class="note">Ready to pay? <a data-checkout="business" href="#pricing">Subscribe via Polar</a> (card required at checkout).</p>
     </div>
     <div class="card">
       <h3>Scale</h3>
       <div class="price">$249<small>/month</small></div>
-      <ul><li>Up to 100 reps</li><li>Everything in Business</li><li>Multiple companies &amp; currencies</li><li>Audit log &amp; API export</li><li>Priority support</li></ul>
-      <a class="btn" data-checkout="scale" href="#pricing">Start free trial</a>
+      <ul><li>Up to 100 reps</li><li>Everything in Business</li><li>Priority email support (answered ahead of the standard queue; no guaranteed response time)</li></ul>
+      <p class="note">Multiple companies, multi-currency calculation, audit log and API export are on our roadmap — not included today. Today each workspace uses one team currency setting.</p>
+      <a class="btn" href="https://commishboard.onrender.com/register">Start free trial — no card</a>
+      <p class="note">Ready to pay? <a data-checkout="scale" href="#pricing">Subscribe via Polar</a> (card required at checkout).</p>
     </div>
   </div>
-  <h3 style="margin-top:36px">Optional add-ons</h3>
+  <h3 style="margin-top:36px">Roadmap add-ons — coming soon, not for sale yet</h3>
+  <div class="table-wrap">
   <table>
-    <tr><th>Add-on</th><th>What it does</th><th>Price</th></tr>
-    <tr><td>Rep Earnings Portal</td><td>Every rep sees their live commission progress</td><td>$2 / rep / month</td></tr>
-    <tr><td>Payroll Format Pack</td><td>Ready-made CSV formats for common payroll providers</td><td>$19 / month</td></tr>
+    <caption>Planned add-ons. Neither of these can be bought or used today.</caption>
+    <tr><th scope="col">Add-on</th><th scope="col">Planned</th><th scope="col">Status</th></tr>
+    <tr><td>Rep Earnings Portal</td><td>Every rep sees their live commission progress</td><td>Coming soon</td></tr>
+    <tr><td>Payroll Format Pack</td><td>Ready-made CSV formats for common payroll providers</td><td>Coming soon</td></tr>
   </table>
-  <p class="note">Prices in USD, billed monthly. Taxes may apply at checkout depending on your country. 14-day free trial on every plan, no credit card required.</p>
+  </div>
+  <p class="note">Prices in USD, billed monthly. Taxes may apply at checkout depending on your country. The 14-day trial in the app needs no credit card; if you instead start a subscription at Polar checkout, a payment method is required there and the trial terms shown at checkout apply. See our <a href="../legal/refund-policy.html">Refund Policy</a>.</p>
 </section>
 
 <section id="faq">
   <h2>Frequently asked questions</h2>
-  <details><summary>Does CommishBoard change anything in Pipedrive?</summary><p>No. The connection is read-only: we read deals and users to calculate commissions. We never create, edit or delete anything in your CRM.</p></details>
-  <details><summary>How long does setup take?</summary><p>Connect Pipedrive, confirm which reps earn commission, enter your rate and tiers, and your first statement is ready. Most small teams finish in one sitting — there is no onboarding call or setup fee.</p></details>
-  <details><summary>What happens when a deal is refunded?</summary><p>If you enable clawbacks, the commission for that deal is deducted on the next statement as a clearly labelled line, so the rep sees exactly what changed and why.</p></details>
-  <details><summary>Do you pay our reps?</summary><p>No — we calculate and document. You export the approved CSV to your payroll provider or pay through your normal process. Your money never passes through us.</p></details>
-  <details><summary>Can I cancel?</summary><p>Yes, anytime. You can export your statements and rule settings before you go.</p></details>
-  <details><summary>Is CommishBoard made by Pipedrive?</summary><p>No. CommishBoard is an independent product that integrates with Pipedrive. It is not affiliated with, endorsed by, or made by Pipedrive. Pipedrive is a trademark of its owner.</p></details>
+  <details><summary>Does CommishBoard connect to Pipedrive automatically?</summary><p>Not yet. Today you export deals from Pipedrive as CSV and upload the file — Pipedrive's own headers are recognised, and no API token is needed. Automatic read-only sync is in development. CSV import does not change anything in your CRM, and we never write back to Pipedrive.</p></details>
+  <details><summary>Do I need a credit card for the trial?</summary><p>No. Register in the app with email, password and company name and your 14-day free trial starts with no card on file. A card is only required when you choose a paid plan at Polar checkout. If you go straight to Polar checkout instead, a payment method is required there — the no-card path is registering in the app first.</p></details>
+  <details><summary>How long does setup take?</summary><p>Register, add your reps, enter your rate and tiers, upload a deals CSV, and your first statement is ready. Most small teams finish in one sitting — there is no onboarding call or setup fee. You can also look at the <a href="https://commishboard.onrender.com/demo">live demo</a> first, without an account.</p></details>
+  <details><summary>What happens when a deal is refunded?</summary><p>Import it with refunded status and its commission is reversed as a clearly labelled clawback line. Clawbacks are always on for refunded deals — there is no separate switch to enable. Corrections to an already-approved period are added as adjustment lines with a reason; locked history is never silently edited.</p></details>
+  <details><summary>Which currencies are supported?</summary><p>Each workspace has one team currency setting, and statements and exports use that currency. Import deals in that currency; if your deals span several currencies, convert them before importing — multi-currency calculation is on our roadmap, not available today.</p></details>
+  <details><summary>Do you pay our reps?</summary><p>No — we calculate and document. You export the approved payroll CSV to your payroll provider or pay through your normal process. Your money never passes through us.</p></details>
+  <details><summary>Can I cancel and take my data with me?</summary><p>Yes, anytime. You can download the payroll CSV for any statement in the app. For a full export of your workspace data, or to have your workspace deleted, email <a href="mailto:support@getravenworks.app">support@getravenworks.app</a> from your account email — see our <a href="../legal/data-deletion.html">Data Deletion</a> page.</p></details>
+  <details><summary>Is CommishBoard made by Pipedrive?</summary><p>No. CommishBoard is an independent product built for Pipedrive teams. It is not affiliated with, endorsed by, or made by Pipedrive. Pipedrive is a trademark of its owner.</p></details>
 </section>
+</main>
 
 <footer>
   <p>CommishBoard — sales commission calculator for Pipedrive teams. Not affiliated with Pipedrive.</p>
-  <p><a href="../legal/privacy-policy.html">Privacy Policy</a> · <a href="../legal/terms.html">Terms of Service</a> · <a href="../legal/refund-policy.html">Refund Policy</a></p>
+  <p>Questions? Email <a href="mailto:support@getravenworks.app">support@getravenworks.app</a></p>
+  <p><a href="../legal/privacy-policy.html">Privacy Policy</a> · <a href="../legal/terms.html">Terms of Service</a> · <a href="../legal/refund-policy.html">Refund Policy</a> · <a href="../legal/data-deletion.html">Data Deletion</a></p>
 </footer>
 </div>
 </body>
