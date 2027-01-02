@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#fffaf5">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111">
+<meta name="color-scheme" content="light dark">
+<title>WordPress Restaurant Ordering Plugin: Buyer's Checklist</title>
+<meta name="description" content="Choosing a no-commission WordPress ordering plugin: menu import, pickup, delivery & dine-in, QR ordering, kitchen alerts and cost.">
+<link rel="canonical" href="https://getravenworks.app/guides/wordpress-restaurant-online-ordering-plugin.html">
+<link rel="alternate" hreflang="en" href="https://getravenworks.app/guides/wordpress-restaurant-online-ordering-plugin.html">
+<link rel="alternate" hreflang="x-default" href="https://getravenworks.app/guides/wordpress-restaurant-online-ordering-plugin.html">
+<link rel="icon" type="image/png" href="../ordernest-icon.png">
+<link rel="apple-touch-icon" href="../ordernest-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Raven">
+<meta property="og:title" content="WordPress Restaurant Ordering Plugin: Buyer's Checklist">
+<meta property="og:description" content="Choosing a no-commission WordPress ordering plugin: menu import, pickup, delivery & dine-in, QR ordering, kitchen alerts and cost.">
+<meta property="article:modified_time" content="2027-01-02T00:00:00+08:00">
+<meta property="og:url" content="https://getravenworks.app/guides/wordpress-restaurant-online-ordering-plugin.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WordPress Restaurant Ordering Plugin: Buyer's Checklist">
+<meta name="twitter:description" content="Choosing a no-commission WordPress ordering plugin: menu import, pickup, delivery & dine-in, QR ordering, kitchen alerts and cost.">
+<meta property="og:image" content="https://getravenworks.app/ordernest-share.png">
+<meta property="og:image:alt" content="OrderNest — restaurant ordering for WooCommerce, no commission">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://getravenworks.app/ordernest-share.png">
+<meta name="twitter:image:alt" content="OrderNest — restaurant ordering for WooCommerce, no commission">
+<style>
+header,main,footer,nav,section,figure,details{display:block}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1c2430;line-height:1.7;background:#fffaf5}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+h1{font-size:36px;line-height:1.2}h2{font-size:24px;margin-top:36px}
+.meta{color:#5b6572;font-size:14px}
+.callout{background:#fff;border:1px solid #eadfd2;border-left:5px solid #c2410c;border-radius:10px;padding:18px 22px;margin:24px 0}
+li{margin-bottom:8px}
+a{color:#c2410c;text-decoration:underline;text-underline-offset:2px}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:15px}
+th,td{border:1px solid #eadfd2;padding:10px 12px;text-align:left;vertical-align:top}
+th{background:#fff}
+*{box-sizing:border-box}body{word-break:break-word;overflow-wrap:anywhere}img{max-width:100%;height:auto}pre{overflow-x:auto}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:20px 0}.table-wrap table{margin:0;min-width:520px}caption{text-align:left;font-weight:700;padding:0 0 10px}
+footer{color:#5b6572;font-size:14px;border-top:1px solid #eadfd2;margin-top:48px;padding-top:20px}
+
+.print-only{display:none}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;color:#000}
+  header nav,nav[aria-label="Breadcrumb"],.skip{display:none!important}
+    .btn{background:#fff!important;color:#000!important;border:1px solid #999;box-shadow:none}
+  section{padding:18px 0}.hero{padding:20px 0}
+  .card,details,figure{background:#fff;border-color:#999;break-inside:avoid}
+  /* Closed FAQ answers must not vanish on paper. */
+  details:not([open])>*:not(summary){display:block!important}
+  summary{list-style:none}
+  a{color:#000}
+  .table-wrap{overflow:visible}table{min-width:0;font-size:12px}
+  th,td{border-color:#999;word-break:break-word;overflow-wrap:anywhere}
+  thead{display:table-header-group}tr{break-inside:avoid}
+  h2,h3{break-after:avoid}img{max-width:100%;height:auto}
+  /* Paper has no clicks: show where external links go. */
+  a[href^="https://"]::after{content:" (" attr(href) ")";font-size:11px;word-break:break-word;overflow-wrap:anywhere}
+
+  /* Round 92 print deep-dive (simulated audit): paper copies must
+     stand alone in black and white, with source and date. */
+  .wrap{max-width:none;padding:0}
+  body{font-size:11pt}
+  .hero h1{font-size:26pt}h1{font-size:22pt}h2{font-size:16pt}
+  .print-only{display:block!important;border:1px solid #999;padding:8px 12px;font-size:10pt}
+  .print-hide{display:none!important}
+  /* White-on-accent text vanishes when backgrounds are off. */
+  .tag{background:#fff!important;color:#000!important;border:1px solid #999}
+  .meta,footer,.note,.hero p,.card ul,.price small,figcaption,.logo span{color:#000}
+  .callout{background:#fff;border-color:#999;border-left:5px solid #000;break-inside:avoid}
+  .pop{border-color:#000}
+  .grid{grid-template-columns:1fr 1fr}
+  .card{padding:16px}.btn{padding:8px 16px}
+  header{padding:0 0 8px}footer{padding:16px 0 0}
+  /* Long FAQ/changelog details must be allowed to split. */
+  details{break-inside:auto}
+  summary{break-after:avoid}summary::-webkit-details-marker{display:none}
+  h1,caption{break-after:avoid}p,li{orphans:3;widows:3}
+  figure img{max-height:105mm;object-fit:contain}
+  code{word-break:break-all}
+  /* Internal links: show the path; resolve it against the
+     printed-from source line at the top of the page. */
+  main a[href$=".html"]::after,main a[href$="/"]::after,main a[href*="/#"]::after{content:" (" attr(href) ")";font-size:10pt;word-break:break-word;overflow-wrap:anywhere}
+  main a.btn[href^="#"]::after{content:" (section below)"}
+  a.print-email::after{content:" (support@getravenworks.app)";font-size:10pt}
+  .older-releases{display:none!important}
+}
+a:focus,button:focus,summary:focus,.table-wrap:focus{outline:3px solid #c2410c;outline-offset:2px}
+a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:focus-visible),.table-wrap:focus:not(:focus-visible){outline:none}
+a:focus-visible{outline:3px solid #c2410c;outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:0;background:#c2410c;color:#fff;padding:10px 16px;z-index:10}
+.skip:focus{left:0}
+
+p,li{max-width:72ch}body{letter-spacing:.01em;word-spacing:.04em}
+main:focus{outline:none}
+footer a{padding:6px 2px;display:inline-block}
+.card a:not(.btn){text-decoration:underline;text-underline-offset:2px}
+.table-wrap:focus-visible{outline:3px solid #c2410c;outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:640px){h1{font-size:28px}.wrap{padding:28px 20px 44px}}
+
+:root{color-scheme:light}
+summary{padding:8px 0}
+.meta a{padding:6px 2px;display:inline-block}
+footer a{padding:11px 2px}
+.card>a:not(.btn){padding:8px 0;display:inline-block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (forced-colors:active){a:focus-visible,summary:focus-visible,.table-wrap:focus-visible{outline:3px solid Highlight}.btn,.tag,.card,details,figure,.callout,.skip{border:1px solid ButtonText}}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{box-sizing:border-box}
+img{max-width:100%;height:auto}
+summary{padding:11px 0}
+.meta a{padding:11px 2px}
+.card>a:not(.btn){padding:11px 0}
+nav a{padding-top:12px;padding-bottom:12px}
+.btn{min-height:48px}
+.table-wrap{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+
+::selection{background:#c2410c;color:#fff}
+:is(a,button,summary,.table-wrap):focus-visible{outline:3px solid #c2410c;outline-offset:2px}
+@media screen and (prefers-color-scheme:dark){
+:root{color-scheme:dark}
+body{background:#111;color:#fee}
+a{color:#f93}a:visited{color:#fc8}
+nav a,nav a:visited,.logo,.logo:visited{color:#fee}
+.logo span,.card a{color:#f93}.card a:visited{color:#fc8}
+.card,details,figure,table,.callout,th{background:#221;border-color:#876}
+.callout{border-left-color:#f93}
+th,td{border-color:#876}
+.meta,footer,.note,.hero p,.card ul,.price small,figcaption{color:#dcb}
+footer{border-top-color:#876}
+.btn,.btn:visited,.tag,.skip,.skip:visited{color:#fff}
+.btn.ghost,.btn.ghost:visited{background:transparent;color:#f93;border-color:#f93}
+.pop{border-color:#f93}
+figure img{border:1px solid #876}
+a:focus,button:focus,summary:focus,.table-wrap:focus{outline-color:#f93}
+:is(a,button,summary,.table-wrap):is(:focus,:focus-visible){outline-color:#f93}
+::selection{background:#f93;color:#111}
+}
+@media screen and (prefers-contrast:more){
+body{color:#000}.meta,footer,.note,.hero p,.card ul,.price small,figcaption{color:#333}
+a{color:#9a3412;text-decoration:underline;text-underline-offset:2px}
+a:focus,button:focus,summary:focus,.table-wrap:focus{outline-width:4px}
+:is(a,button,summary,.table-wrap):focus-visible{outline-width:4px}
+}
+@media screen and (prefers-color-scheme:dark) and (prefers-contrast:more){
+body{color:#fff}.meta,footer,.note,.hero p,.card ul,.price small,figcaption{color:#fc8}
+}
+@media (forced-colors:active){
+button:focus-visible,.btn:focus-visible{outline:3px solid Highlight;outline-offset:2px}
+th,td,code,figure img{border:1px solid CanvasText}
+.callout{border-left:5px solid Highlight}
+.pop{outline:2px solid Highlight;outline-offset:2px}
+}
+
+:target{scroll-margin-top:16px}
+section:target,summary:target{outline:3px solid #c2410c;outline-offset:4px}
+@media screen and (prefers-color-scheme:dark){section:target,summary:target{outline-color:#f93}}
+@media (forced-colors:active){section:target,summary:target{outline-color:Highlight}}
+@media print{section:target,summary:target{outline:none}}
+@media(min-width:641px){.btn.ghost{max-width:calc(100% - 10px)}}.tag,.skip{max-width:100%}.skip:focus-visible,.table-wrap a:focus-visible{outline-offset:-3px}@media(forced-colors:active){.btn{border-width:3px}.btn.ghost{border-width:1px}.tag{border-style:dashed}th{border-bottom-width:3px}::selection{background:Highlight;color:HighlightText}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="wrap">
+<header><nav aria-label="Breadcrumb"><p class="meta"><a href="../">Raven home</a> · <a href="../ordernest/">OrderNest</a> guides · <span aria-current="page">this guide</span> · <time datetime="2027-01-02">Updated January 2, 2027</time></p></nav></header>
+<main id="main" tabindex="-1">
+<p class="print-only">Printed from https://getravenworks.app/guides/wordpress-restaurant-online-ordering-plugin.html · Updated January 2, 2027 · Support: support@getravenworks.app. Prices and terms can change; the live page is authoritative.</p>
+
+<h1>Choosing a WordPress restaurant ordering plugin</h1>
+
+<p>If your restaurant already has a WordPress website, a restaurant online ordering plugin is usually the closest replacement for a hosted ordering page: customers order from your own site, you keep the menu, prices and customer relationship, and the software charges a flat subscription instead of a percentage of every order. The catch is that plugins differ a lot in the details that matter during a Friday dinner rush. This checklist is how to tell them apart before you install.</p>
+
+<h2>Start with the money model</h2>
+<ul>
+<li><strong>No commission should mean no percentage.</strong> Confirm the plugin itself takes nothing per order. Card payments still go through your own payment gateway (the service that takes card payments for you) at its normal rate — that is separate, and exists in every model.</li>
+<li><strong>Price at your volume.</strong> Compare the flat subscription against any percentage quote using last month's real online order total, not the headline price. Our <a href="restaurant-online-ordering-no-commission.html">commission-free ordering guide</a> walks through the maths.</li>
+<li><strong>What the plan actually includes.</strong> Check location limits, and whether QR table ordering, a kitchen screen, reports or multi-location menus sit in a higher tier.</li>
+</ul>
+
+<h2>Menu and ordering rules</h2>
+<ul>
+<li><strong>Menu import:</strong> can you import categories, items, prices, options and add-ons from a file, or will staff re-type everything? Import saves hours, but plan to check prices item by item afterwards either way. Check decimal handling for your currency too: in OrderNest, three-decimal currencies (such as KWD) import, export and re-import menu prices at face value — 1.234 stays 1.234.</li>
+<li><strong>Options that match your kitchen:</strong> sizes, extras, required choices and minimum/maximum selections, each with its own price.</li>
+<li><strong>Pickup, delivery & dine-in rules:</strong> opening hours, time slots, delivery areas, minimum order amounts and delivery fees — tested with real test orders at opening and near closing time.</li>
+<li><strong>Your link stays yours:</strong> ordering should live on a page you control, so QR codes and printed material do not need reprinting if you change software later.</li>
+</ul>
+
+<h2>How orders reach the kitchen</h2>
+<p>An order nobody sees is worse than no online ordering. Check for a kitchen board or screen with a sound alert if your kitchen is loud, order notifications to staff, and a backup channel such as email. Place test orders and watch them arrive the way staff will during service, not just on your office laptop. QR table ordering is worth having only if the same flow handles it — a separate inbox for table orders is a second place for orders to get lost.</p>
+
+<div class="callout">
+<strong>Questions to ask any plugin before you commit:</strong> Is there any per-order fee, ever? Can I export my menu and customer data if I leave? Which WooCommerce payment gateways does it work with? What happens to my ordering link and QR codes if I cancel? Is there a free version or trial, and what exactly does it include?
+</div>
+
+<h2>Cache plugins: the quiet cause of "my menu didn't update"</h2>
+<p>Most WordPress sites run a cache plugin (software that saves copies of pages so they load faster), and some hosts and CDNs (content-delivery networks) add another layer. That is fine for a brochure page and risky for ordering: a saved copy can keep showing yesterday's menu, price or opening hours after you change them, and a cached checkout can carry an expired security token. Whatever ordering plugin you choose, ask how it handles this. With OrderNest: purge (clear) the cache after changing a menu, price, hours or pause state, and check the result logged out or in a private window, because logged-in admins often bypass the cache; exclude the cart, checkout and My Account pages from full-page caching; exclude checkout and kitchen-board scripts from JavaScript delay/combining; and note that pausing is checked again at checkout, so a stale page that still looks open cannot take a new order while you are paused. The kitchen board checks every 15 seconds and shows a disconnected banner rather than a stale board pretending to be live. If a change still does not show after a purge and a private-window check, that is a support question with the page address and your cache setup — never a reason to delete and reinstall the plugin.</p>
+
+<h2>Working as a team without overwriting each other</h2>
+<p>Several staff can be signed in at once — one WordPress account per person, Administrators for Settings and menu import, Shop Managers for the kitchen board and pause/resume — but ordering plugins rarely show a live &quot;someone is editing this&quot; indicator, and OrderNest does not merge two people's edits. Ask how a plugin behaves when two tabs save the same settings. With OrderNest the first save wins: a stale Settings or central-menu save is refused rather than overwriting a colleague's change, your unsaved Settings edits are kept in a conflict panel to copy back, menu import runs one at a time (and a preview created before products changed cannot be confirmed over the newer edits), and a kitchen ticket already moved on another screen is not moved again by your tap. Pause is a desired state, so two Pause taps stay paused, while a later Resume reopens every location — agree who may resume, and say so out loud in the kitchen. The practical team rule is simple: one person owns settings and imports during service, everyone else works the board.</p>
+
+<h2>Checkout confirmation and duplicate orders</h2>
+<p>Ask what the customer sees when the connection drops mid-order, because that is when duplicates happen. With OrderNest on the classic WooCommerce checkout, each rendered checkout form can create only one order: a double tap while the first order is being placed is ignored, and resubmitting the same form afterwards — the classic case is pressing the browser Back button when no confirmation appeared — is refused with a message naming the original order number, rather than charging the customer, deducting a gift card or points, or booking a time slot a second time. The customer guidance that follows from that is simple: check email (including spam) for the confirmation with that order number before ordering again, and reload the checkout page for a genuinely separate new order. If the connection drops before ordering, checkout says the order has not been sent yet and to tap Place order once when it returns.</p>
+<p>Hold any plugin, including OrderNest, to the limits as well as the promise. OrderNest's one-attempt token rides on the classic checkout form; the newer block checkout and express-checkout buttons do not carry it, and neither does a checkout page cached from before the token existed — so on those paths there is no OrderNest duplicate refusal, and the safeguard is procedural: customers check their confirmation email or call before reordering, and staff check WooCommerce Orders before telling anyone to retry. Retrying after a failed or still-pending payment must stay possible (OrderNest allows it; it is not treated as a duplicate), and an identical order from a fresh checkout is a separate order by design — a second round for the table looks exactly like a duplicate until you ask the customer, so never auto-cancel identical orders. When two orders really do exist, the restaurant keeps one, cancels and refunds the duplicate through its own gateway, and checks gift-card and points balances were restored; the software maker never held the diner's money and cannot refund it.</p>
+<h2>The honest trade-offs</h2>
+<p>Running ordering on your own WordPress site means someone maintains the site: updates, backups and hosting. A plugin (add-on software for your website) is also not a POS (point-of-sale — the till system at your counter), a driver network or a marketplace — it will not bring you new customers by itself. If you need those bundled, or nobody can look after a website, a hosted platform may suit you better; the <a href="gloriafood-alternatives.html">GloriaFood alternatives comparison</a> lays out the three directions side by side. Moving specifically because GloriaFood is shutting down in spring 2027? Start by <a href="gloriafood-export-menu-and-data.html">exporting your menu and data</a>.</p>
+
+<h2>Where OrderNest fits</h2>
+<p><a href="../ordernest/">OrderNest</a> is our WordPress and WooCommerce plugin for exactly this job: menu import from a file you export yourself, pickup, delivery & dine-in ordering, and a flat subscription with no commission on orders — payments go through your own gateway. The free version for one location is in WordPress.org review and not downloadable yet (<a class="print-email" href="mailto:support@getravenworks.app?subject=OrderNest%20free%20version%20waitlist&amp;body=Hi%20Raven%2C%20please%20email%20me%20when%20the%20free%20OrderNest%20version%20is%20approved%20on%20WordPress.org.%20One%20email%20at%20launch%20is%20enough.">join the waitlist</a> by emailing support@getravenworks.app), and paid plans have no free trial; Solo ($19/month) adds QR table ordering, a kitchen board and order notifications, Growth ($39/month) covers 3 locations with sales reports, Multi ($79/month) 10 locations with priority email support (answered ahead of the standard queue; no guaranteed response time), and Chain ($149/month) unlimited locations with priority email support included with a central menu and per-location price overrides.</p>
+
+<div class="callout">
+<strong>Next step:</strong> see <a href="../ordernest/#pricing">OrderNest pricing and plans — and buy a paid plan there</a>, or read the <a href="../ordernest/#faq">OrderNest FAQ</a> first. Paid plans have no free trial. You can cancel anytime: cancellation takes effect at the end of the paid period, paid features then switch off, and the site returns to the Free plan (add-on modules are separate subscriptions and must be cancelled separately).
+</div>
+
+</main>
+<footer>
+<p><strong>Official Raven site:</strong> getravenworks.app · <strong>Support:</strong> <a href="mailto:support@getravenworks.app">support@getravenworks.app</a>. We never ask for your password, full card number, licence key, a bank transfer, gift cards or remote access. Type our address yourself instead of using login or payment links in unexpected messages.</p>
+<p>Questions about OrderNest? Email <a href="mailto:support@getravenworks.app">support@getravenworks.app</a>.</p>
+<p>This guide is general information, not business advice. Plugin features and pricing change; check current terms before committing. OrderNest is an independent product and is not affiliated with WordPress, WooCommerce, Oracle or GloriaFood; names are used only to describe compatibility and the options restaurants compare.</p>
+<p><a href="../">Raven home</a> · <a href="index.html">Guides</a> · <a href="../ordernest/">OrderNest</a> · <a href="gloriafood-export-menu-and-data.html">Export your GloriaFood menu</a> · <a href="gloriafood-migration-checklist.html">GloriaFood migration checklist</a> · <a href="gloriafood-alternatives.html">GloriaFood alternatives</a> · <a href="restaurant-online-ordering-no-commission.html">Commission-free ordering guide</a> · <a href="pipedrive-commission-tracker.html">Pipedrive commission tracker</a> · <a href="../legal/privacy-policy.html">Privacy Policy</a> · <a href="../legal/terms.html">Terms of Service</a> · <a href="../legal/refund-policy.html">Refund Policy</a> · <a href="../legal/data-deletion.html">Data Deletion</a></p>
+<p class="print-hide">Found this useful? <a href="mailto:?subject=WordPress%20Restaurant%20Online%20Ordering%20Plugin%3A%20A%20Buyer%27s%20Checklist&amp;body=This%20guide%20may%20help%3A%20WordPress%20Restaurant%20Online%20Ordering%20Plugin%3A%20A%20Buyer%27s%20Checklist%20%E2%80%94%20https%3A%2F%2Fgetravenworks.app%2Fguides%2Fwordpress-restaurant-online-ordering-plugin.html">Email this guide to a colleague</a> — no referral program, just a link.</p>
+<p>© 2026–2027 Raven. Raven, OrderNest and CommishBoard are Raven's product names. Other product and company names on this page are trademarks of their respective owners; naming them describes compatibility or the options being compared and does not imply affiliation or endorsement.</p>
+</footer>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "WordPress Restaurant Ordering Plugin: Buyer's Checklist", "description": "Choosing a no-commission WordPress ordering plugin: menu import, pickup, delivery & dine-in, QR ordering, kitchen alerts and cost.", "url": "https://getravenworks.app/guides/wordpress-restaurant-online-ordering-plugin.html", "inLanguage": "en", "author": {"@type": "Organization", "name": "Raven"}, "publisher": {"@type": "Organization", "name": "Raven", "url": "https://getravenworks.app/", "logo": "https://getravenworks.app/raven-icon.png"}, "dateModified": "2027-01-02", "datePublished": "2027-01", "image": "https://getravenworks.app/ordernest-share.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://getravenworks.app/guides/wordpress-restaurant-online-ordering-plugin.html"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Raven home", "item": "https://getravenworks.app/"}, {"@type": "ListItem", "position": 2, "name": "OrderNest", "item": "https://getravenworks.app/ordernest/"}, {"@type": "ListItem", "position": 3, "name": "WordPress Restaurant Ordering Plugin: Buyer's Checklist", "item": "https://getravenworks.app/guides/wordpress-restaurant-online-ordering-plugin.html"}]}]}</script>
+</body>
+</html>

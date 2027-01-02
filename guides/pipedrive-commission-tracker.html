@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#f4faf9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1514">
+<meta name="color-scheme" content="light dark">
+<title>Pipedrive Commission Tracker: Tiers, Splits and Statements</title>
+<meta name="description" content="How to track sales commissions from Pipedrive deals: tiered rates, splits, clawbacks, payout on collection, and per-rep statements reps can verify.">
+<link rel="canonical" href="https://getravenworks.app/guides/pipedrive-commission-tracker.html">
+<link rel="alternate" hreflang="en" href="https://getravenworks.app/guides/pipedrive-commission-tracker.html">
+<link rel="alternate" hreflang="x-default" href="https://getravenworks.app/guides/pipedrive-commission-tracker.html">
+<link rel="icon" type="image/png" href="../commishboard-icon.png">
+<link rel="apple-touch-icon" href="../commishboard-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Raven">
+<meta property="og:title" content="Pipedrive Commission Tracker: Tiers, Splits and Statements">
+<meta property="og:description" content="How to track sales commissions from Pipedrive deals: tiered rates, splits, clawbacks, payout on collection, and per-rep statements reps can verify.">
+<meta property="article:modified_time" content="2027-01-02T00:00:00+08:00">
+<meta property="og:url" content="https://getravenworks.app/guides/pipedrive-commission-tracker.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pipedrive Commission Tracker: Tiers, Splits and Statements">
+<meta name="twitter:description" content="How to track sales commissions from Pipedrive deals: tiered rates, splits, clawbacks, payout on collection, and per-rep statements reps can verify.">
+<meta property="og:image" content="https://getravenworks.app/commishboard-share.png">
+<meta property="og:image:alt" content="CommishBoard — sales commission calculator for Pipedrive teams">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://getravenworks.app/commishboard-share.png">
+<meta name="twitter:image:alt" content="CommishBoard — sales commission calculator for Pipedrive teams">
+<style>
+header,main,footer,nav,section,figure,details{display:block}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#16202b;line-height:1.7;background:#f4faf9}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+h1{font-size:36px;line-height:1.2}h2{font-size:24px;margin-top:36px}
+.meta{color:#55636f;font-size:14px}
+.callout{background:#fff;border:1px solid #d7e8e4;border-left:5px solid #0f766e;border-radius:10px;padding:18px 22px;margin:24px 0}
+li{margin-bottom:8px}
+a{color:#0f766e;text-decoration:underline;text-underline-offset:2px}
+code{background:#e6f2ef;padding:1px 6px;border-radius:5px}
+*{box-sizing:border-box}body{word-break:break-word;overflow-wrap:anywhere}img{max-width:100%;height:auto}pre{overflow-x:auto}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:20px 0}.table-wrap table{margin:0;min-width:520px}caption{text-align:left;font-weight:700;padding:0 0 10px}
+footer{color:#55636f;font-size:14px;border-top:1px solid #d7e8e4;margin-top:48px;padding-top:20px}
+
+.print-only{display:none}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;color:#000}
+  header nav,nav[aria-label="Breadcrumb"],.skip{display:none!important}
+    .btn{background:#fff!important;color:#000!important;border:1px solid #999;box-shadow:none}
+  section{padding:18px 0}.hero{padding:20px 0}
+  .card,details,figure{background:#fff;border-color:#999;break-inside:avoid}
+  /* Closed FAQ answers must not vanish on paper. */
+  details:not([open])>*:not(summary){display:block!important}
+  summary{list-style:none}
+  a{color:#000}
+  .table-wrap{overflow:visible}table{min-width:0;font-size:12px}
+  th,td{border-color:#999;word-break:break-word;overflow-wrap:anywhere}
+  thead{display:table-header-group}tr{break-inside:avoid}
+  h2,h3{break-after:avoid}img{max-width:100%;height:auto}
+  /* Paper has no clicks: show where external links go. */
+  a[href^="https://"]::after{content:" (" attr(href) ")";font-size:11px;word-break:break-word;overflow-wrap:anywhere}
+
+  /* Round 92 print deep-dive (simulated audit): paper copies must
+     stand alone in black and white, with source and date. */
+  .wrap{max-width:none;padding:0}
+  body{font-size:11pt}
+  .hero h1{font-size:26pt}h1{font-size:22pt}h2{font-size:16pt}
+  .print-only{display:block!important;border:1px solid #999;padding:8px 12px;font-size:10pt}
+  .print-hide{display:none!important}
+  /* White-on-accent text vanishes when backgrounds are off. */
+  .tag{background:#fff!important;color:#000!important;border:1px solid #999}
+  .meta,footer,.note,.hero p,.card ul,.price small,figcaption,.logo span{color:#000}
+  .callout{background:#fff;border-color:#999;border-left:5px solid #000;break-inside:avoid}
+  .pop{border-color:#000}
+  .grid{grid-template-columns:1fr 1fr}
+  .card{padding:16px}.btn{padding:8px 16px}
+  header{padding:0 0 8px}footer{padding:16px 0 0}
+  /* Long FAQ/changelog details must be allowed to split. */
+  details{break-inside:auto}
+  summary{break-after:avoid}summary::-webkit-details-marker{display:none}
+  h1,caption{break-after:avoid}p,li{orphans:3;widows:3}
+  figure img{max-height:105mm;object-fit:contain}
+  code{word-break:break-all}
+  /* Internal links: show the path; resolve it against the
+     printed-from source line at the top of the page. */
+  main a[href$=".html"]::after,main a[href$="/"]::after,main a[href*="/#"]::after{content:" (" attr(href) ")";font-size:10pt;word-break:break-word;overflow-wrap:anywhere}
+  main a.btn[href^="#"]::after{content:" (section below)"}
+  a.print-email::after{content:" (support@getravenworks.app)";font-size:10pt}
+  .older-releases{display:none!important}
+}
+a:focus,button:focus,summary:focus,.table-wrap:focus{outline:3px solid #0f766e;outline-offset:2px}
+a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:focus-visible),.table-wrap:focus:not(:focus-visible){outline:none}
+a:focus-visible{outline:3px solid #0f766e;outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:0;background:#0f766e;color:#fff;padding:10px 16px;z-index:10}
+.skip:focus{left:0}
+
+p,li{max-width:72ch}body{letter-spacing:.01em;word-spacing:.04em}
+main:focus{outline:none}
+footer a{padding:6px 2px;display:inline-block}
+.card a:not(.btn){text-decoration:underline;text-underline-offset:2px}
+.table-wrap:focus-visible{outline:3px solid #0f766e;outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:640px){h1{font-size:28px}.wrap{padding:28px 20px 44px}}
+
+:root{color-scheme:light}
+summary{padding:8px 0}
+.meta a{padding:6px 2px;display:inline-block}
+footer a{padding:11px 2px}
+.card>a:not(.btn){padding:8px 0;display:inline-block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (forced-colors:active){a:focus-visible,summary:focus-visible,.table-wrap:focus-visible{outline:3px solid Highlight}.btn,.tag,.card,details,figure,.callout,.skip{border:1px solid ButtonText}}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{box-sizing:border-box}
+img{max-width:100%;height:auto}
+summary{padding:11px 0}
+.meta a{padding:11px 2px}
+.card>a:not(.btn){padding:11px 0}
+nav a{padding-top:12px;padding-bottom:12px}
+.btn{min-height:48px}
+.table-wrap{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+
+::selection{background:#0f766e;color:#fff}
+:is(a,button,summary,.table-wrap):focus-visible{outline:3px solid #0f766e;outline-offset:2px}
+@media screen and (prefers-color-scheme:dark){
+:root{color-scheme:dark}
+body{background:#0d1514;color:#e6f0ee}
+a{color:#2dd4bf}a:visited{color:#5eead4}
+nav a,nav a:visited,.logo,.logo:visited{color:#e6f0ee}
+.logo span,.card a{color:#2dd4bf}.card a:visited{color:#5eead4}
+.card,details,figure,table,.callout,th{background:#16211f;border-color:#5a7f77}
+.callout{border-left-color:#2dd4bf}
+th,td{border-color:#5a7f77}
+code{background:#1d2f2b}
+.meta,footer,.note,.hero p,.card ul,.price small,figcaption{color:#b9ccc7}
+footer{border-top-color:#5a7f77}
+.btn,.btn:visited,.tag,.skip,.skip:visited{color:#fff}
+.btn.ghost,.btn.ghost:visited{background:transparent;color:#2dd4bf;border-color:#2dd4bf}
+.pop{border-color:#2dd4bf}
+figure img{border:1px solid #5a7f77}
+a:focus,button:focus,summary:focus,.table-wrap:focus{outline-color:#2dd4bf}
+:is(a,button,summary,.table-wrap):is(:focus,:focus-visible){outline-color:#2dd4bf}
+::selection{background:#2dd4bf;color:#0d1514}
+}
+@media screen and (prefers-contrast:more){
+body{color:#000}.meta,footer,.note,.hero p,.card ul,.price small,figcaption{color:#333}
+a{color:#115e59;text-decoration:underline;text-underline-offset:2px}
+a:focus,button:focus,summary:focus,.table-wrap:focus{outline-width:4px}
+:is(a,button,summary,.table-wrap):focus-visible{outline-width:4px}
+}
+@media screen and (prefers-color-scheme:dark) and (prefers-contrast:more){
+body{color:#fff}.meta,footer,.note,.hero p,.card ul,.price small,figcaption{color:#5eead4}
+}
+@media (forced-colors:active){
+button:focus-visible,.btn:focus-visible{outline:3px solid Highlight;outline-offset:2px}
+th,td,code,figure img{border:1px solid CanvasText}
+.callout{border-left:5px solid Highlight}
+.pop{outline:2px solid Highlight;outline-offset:2px}
+}
+
+:target{scroll-margin-top:16px}
+section:target,summary:target{outline:3px solid #c2410c;outline-offset:4px}
+@media screen and (prefers-color-scheme:dark){section:target,summary:target{outline-color:#f93}}
+@media (forced-colors:active){section:target,summary:target{outline-color:Highlight}}
+@media print{section:target,summary:target{outline:none}}
+@media(min-width:641px){.btn.ghost{max-width:calc(100% - 10px)}}.tag,.skip{max-width:100%}.skip:focus-visible,.table-wrap a:focus-visible{outline-offset:-3px}@media(forced-colors:active){.btn{border-width:3px}.btn.ghost{border-width:1px}.tag{border-style:dashed}th{border-bottom-width:3px}::selection{background:Highlight;color:HighlightText}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="wrap">
+<header><nav aria-label="Breadcrumb"><p class="meta"><a href="../">Raven home</a> · <a href="../commishboard/">CommishBoard</a> guides · <span aria-current="page">this guide</span> · <time datetime="2027-01-02">Updated January 2, 2027</time></p></nav></header>
+<main id="main" tabindex="-1">
+<p class="print-only">Printed from https://getravenworks.app/guides/pipedrive-commission-tracker.html · Updated January 2, 2027 · Support: support@getravenworks.app. Prices and terms can change; the live page is authoritative.</p>
+
+<h1>Tracking Pipedrive commissions without the spreadsheet</h1>
+
+<p>Your won deals already live in Pipedrive. The commission calculation usually does not — it lives in an exported spreadsheet that one person understands, goes stale the moment a deal changes, and cannot explain itself to the rep asking why their payout is what it is. A commission tracker closes that gap: it reads won deals from Pipedrive, applies your plan's rules the same way every period, and produces a statement each rep can verify line by line.</p>
+
+<h2>What a tracker has to handle</h2>
+<ul>
+<li><strong>Tiered rates.</strong> For example 8% up to quota and 12% above it. Decide whether the higher rate applies only to the amount above the threshold or to the whole period — this single choice changes payouts more than most people expect.</li>
+<li><strong>Splits.</strong> One deal shared between two or more reps, recorded before it closes, with percentages that always add up to 100%.</li>
+<li><strong>Clawbacks.</strong> If a customer refunds or cancels, the commission comes back as a labelled deduction on a later statement — never by silently editing a paid period. CommishBoard has no clawback-window setting (no cut-off date after which a refund stops reversing commission): importing a refunded deal in a later period reverses what it originally earned, whenever you import it; if your policy only claws back inside a window, use an adjustment line instead (adjustments to an approved period need re-approval before they count toward totals or payroll).</li>
+<li><strong>Payout on collection.</strong> Commission earned when the customer pays, not when the deal is signed, with deferred amounts shown rather than hidden — deferred totals are the net movement in the period (a negative figure means earlier deferred commission was released), and changing a paid deal's owner never pays the new owner a second time.</li>
+<li><strong>Tax basis.</strong> If deal values include VAT or sales tax but commission is paid on the net amount, the tracker should state which basis it used on every statement.</li>
+</ul>
+<p>Our <a href="sales-commission-calculator-guide.html">sales commission calculator guide</a> explains each of these building blocks with a worked example.</p>
+
+<h2>What good tracking looks like each period</h2>
+<ul>
+<li><strong>Read deals, do not re-type them.</strong> Sync won deals from Pipedrive read-only, so nothing in your CRM (your sales-deal system — here, Pipedrive) is modified and no value is copied by hand. Check whether sync is automatic or a manual step, and which fields it carries.</li>
+<li><strong>Set currency and timezone, then write the rules once.</strong> Team currency (amounts labelled in it, never converted) and timezone (which commission month a close date near a month boundary falls into) come before importing or syncing; base rate, tier thresholds, bonus and collection rule live in the plan, not in someone's memory. Splits and clawbacks are not plan settings in CommishBoard: splits are per deal in the CSV splits column, written like Ann:60;Bob:40 (percentages summing to 100; synced deals have none), and a clawback is a refunded deal imported with refunded status in a later period. Amounts are stored and shown with two decimal places (whole units for zero-decimal currencies such as JPY and KRW); currencies that officially use three decimals, such as KWD, are still stored to two and the app warns about that rounding in Settings.</li>
+<li><strong>Review a statement per rep.</strong> Every deal listed with the rule applied and the amount, including deferred and clawed-back lines with reasons.</li>
+<li><strong>Approve, then lock.</strong> After approval the period stops moving; later corrections appear as adjustment lines next period, keeping an audit trail.</li>
+<li><strong>Export to payroll.</strong> One payroll-ready file with rep, period and amount, so your existing payroll process stays exactly as it is.</li>
+</ul>
+
+<div class="callout">
+<strong>The test of a tracker:</strong> pick any rep's total and re-derive it from their statement alone — deals, rules, splits, adjustments. If you need the spreadsheet author's memory to explain a number, the tracking is not finished yet.
+</div>
+
+<h2>When a spreadsheet is honestly enough</h2>
+<p>For two reps on one flat rate, a spreadsheet is fine and a tracker is overhead. The break point is usually tiers plus splits plus clawbacks, deals that change after export, or simply more reps than one person can re-check by hand. Our guide to <a href="pipedrive-commission-without-spreadsheets.html">calculating Pipedrive commissions without spreadsheets</a> covers the specific spreadsheet mistakes that cause disputes.</p>
+
+<h2>Where CommishBoard fits</h2>
+<p><a href="../commishboard/">CommishBoard</a> is a sales commission calculator built for Pipedrive teams: connect your Pipedrive account and sync won deals manually with one click, read-only (a CSV import also works); it applies tiered rates, splits, clawbacks and payout-on-collection rules, and produces per-rep statements with reasons and PDFs, a Rep Portal showing approved statements, an audit log of key workspace actions, plus a payroll export. Access is role-based: one owner login, optional manager (runs commissions, sees all reps) and finance (read-and-export) logins, and reps see only their own approved statements — see the CommishBoard FAQ for who can see and change what. If your deal values include tax but commission is paid on the net amount, the Commission plan has a tax-basis setting and statements label the basis used. It is self-serve with flat team pricing and a 14-day free trial on Starter, Team and Business (Scale is paid-only).</p>
+
+<h2>CommishBoard pricing, trial and demo</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="CommishBoard pricing (scrollable table)"><table>
+<caption>CommishBoard plans (monthly billing; no annual plan today)</caption>
+<thead>
+<tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">Reps</th><th scope="col">Free trial</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Starter</th><td>$29/month</td><td>Up to 5</td><td>14 days, no card</td></tr>
+<tr><th scope="row">Team</th><td>$59/month</td><td>Up to 15</td><td>14 days, no card</td></tr>
+<tr><th scope="row">Business</th><td>$119/month</td><td>Up to 40</td><td>14 days, no card</td></tr>
+<tr><th scope="row">Scale</th><td>$249/month</td><td>Up to 100</td><td>Paid-only — trial on Business first</td></tr>
+</tbody>
+</table></div>
+<p>The trial is once per email address, we send no verification email (so check the address carefully — password recovery depends on that inbox — and save the password in your password manager when you register), and disposable/throwaway email domains cannot start a trial. Full details: <a href="../commishboard/#pricing">CommishBoard pricing</a> · <a href="../commishboard/#faq">CommishBoard FAQ</a> (including how to cancel) · <a href="../commishboard/#faq-password-email">forgot password / account email help</a>.</p>
+<p><a href="https://commishboard.onrender.com/register?src=guide">Start free — 14-day trial, no credit card</a> · <a href="https://commishboard.onrender.com/demo">See the live demo</a> (no account needed).</p>
+
+</main>
+<footer>
+<p><strong>Official Raven site:</strong> getravenworks.app · <strong>Support:</strong> <a href="mailto:support@getravenworks.app">support@getravenworks.app</a>. We never ask for your password, full card number, licence key, a bank transfer, gift cards or remote access. Type our address yourself instead of using login or payment links in unexpected messages.</p>
+<p>Questions about CommishBoard? Email <a href="mailto:support@getravenworks.app">support@getravenworks.app</a>.</p>
+<p>This guide is general information about commission plan mechanics, not legal, tax or employment advice; commission rules interact with local employment law, so have your plan reviewed before adopting it. CommishBoard is an independent product and is not affiliated with Pipedrive; the name is used only to describe compatibility.</p>
+<p><a href="../">Raven home</a> · <a href="index.html">Guides</a> · <a href="../commishboard/">CommishBoard</a> · <a href="pipedrive-commission-without-spreadsheets.html">Pipedrive commissions without spreadsheets</a> · <a href="sales-commission-calculator-guide.html">Sales commission calculator guide</a> · <a href="gloriafood-export-menu-and-data.html">Export your GloriaFood menu</a> · <a href="wordpress-restaurant-online-ordering-plugin.html">WordPress restaurant ordering plugin guide</a> · <a href="../legal/privacy-policy.html">Privacy Policy</a> · <a href="../legal/terms.html">Terms of Service</a> · <a href="../legal/refund-policy.html">Refund Policy</a> · <a href="../legal/data-deletion.html">Data Deletion</a></p>
+<p class="print-hide">Found this useful? <a href="mailto:?subject=Pipedrive%20Commission%20Tracker%3A%20Tiers%2C%20Splits%2C%20and%20Statements&amp;body=This%20guide%20may%20help%3A%20Pipedrive%20Commission%20Tracker%3A%20Tiers%2C%20Splits%2C%20and%20Statements%20%E2%80%94%20https%3A%2F%2Fgetravenworks.app%2Fguides%2Fpipedrive-commission-tracker.html">Email this guide to a colleague</a> — no referral program, just a link.</p>
+<p>© 2026–2027 Raven. Raven, OrderNest and CommishBoard are Raven's product names. Other product and company names on this page are trademarks of their respective owners; naming them describes compatibility or the options being compared and does not imply affiliation or endorsement.</p>
+</footer>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Pipedrive Commission Tracker: Tiers, Splits and Statements", "description": "How to track sales commissions from Pipedrive deals: tiered rates, splits, clawbacks, payout on collection, and per-rep statements reps can verify.", "url": "https://getravenworks.app/guides/pipedrive-commission-tracker.html", "inLanguage": "en", "author": {"@type": "Organization", "name": "Raven"}, "publisher": {"@type": "Organization", "name": "Raven", "url": "https://getravenworks.app/", "logo": "https://getravenworks.app/raven-icon.png"}, "dateModified": "2027-01-02", "datePublished": "2027-01", "image": "https://getravenworks.app/commishboard-share.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://getravenworks.app/guides/pipedrive-commission-tracker.html"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Raven home", "item": "https://getravenworks.app/"}, {"@type": "ListItem", "position": 2, "name": "CommishBoard", "item": "https://getravenworks.app/commishboard/"}, {"@type": "ListItem", "position": 3, "name": "Pipedrive Commission Tracker: Tiers, Splits and Statements", "item": "https://getravenworks.app/guides/pipedrive-commission-tracker.html"}]}]}</script>
+</body>
+</html>
